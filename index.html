@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+    <title>TEMPLE AMITABHA - 천년의 절</title>
+    <link rel="icon" type="image/png" href="TemplateData/favicon.png">
+    <style>
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #4d0f0b; }
+      #unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: #4C0F0D; }
+      /* 로딩: 연꽃이 천천히 돌고, 아래에 금빛 진행 막대(Unity 로고 대신) */
+      #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                background: radial-gradient(circle at 50% 45%, #7a1a12 0%, #4d0f0b 55%, #2e0806 100%); color: #f3dfb0;
+                font-family: "Noto Serif KR", "Batang", serif; transition: opacity .6s ease; z-index: 10; }
+      #loader.done { opacity: 0; pointer-events: none; }
+      #lotus { width: min(38vw, 38vh); height: min(38vw, 38vh); animation: spin 9s linear infinite; filter: drop-shadow(0 0 18px rgba(255, 200, 120, .35)); }
+      @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      #title { margin-top: 3.2vh; font-size: min(5.2vw, 3.4vh); letter-spacing: .32em; color: #f0cf86; }
+      #sub { margin-top: 1.2vh; font-size: min(3.4vw, 2.1vh); letter-spacing: .12em; opacity: .85; }
+      #bar { margin-top: 3vh; width: min(56vw, 360px); height: 4px; border-radius: 2px; background: rgba(240, 207, 134, .22); overflow: hidden; }
+      #fill { width: 0%; height: 100%; background: linear-gradient(90deg, #c99a3f, #f6dc9a); transition: width .25s ease; }
+      #pct { margin-top: 1.2vh; font-size: min(3vw, 1.8vh); opacity: .7; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loader">
+      <img id="lotus" src="TemplateData/lotus.png" alt="">
+      <div id="title">TEMPLE AMITABHA</div>
+      <div id="sub">천년의 절에 들어갑니다</div>
+      <div id="bar"><div id="fill"></div></div>
+      <div id="pct">0%</div>
+    </div>
+    <script src="Build/WebGL.loader.js"></script>
+    <script>
+      var fill = document.getElementById("fill"), pct = document.getElementById("pct"), loader = document.getElementById("loader");
+      createUnityInstance(document.querySelector("#unity-canvas"), {
+        arguments: [],
+        dataUrl: "Build/WebGL.data.unityweb",
+        frameworkUrl: "Build/WebGL.framework.js.unityweb",
+        codeUrl: "Build/WebGL.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "TempleAmitabha",
+        productName: "Temple Graybox",
+        productVersion: "1.0",
+      }, function (p) {
+        var v = Math.round(p * 100); fill.style.width = v + "%"; pct.textContent = v + "%";
+      }).then(function (unityInstance) {
+        window.unityInstance = unityInstance;   // 진단 명령(?diag)용
+        loader.classList.add("done"); setTimeout(function () { loader.remove(); }, 800);
+      }).catch(function (message) {
+        document.getElementById("sub").textContent = "불러오지 못했습니다: " + message;
+      });
+    </script>
+  </body>
+</html>
